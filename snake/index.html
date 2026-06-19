@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<style>
+body { padding-top: 60px !important; box-sizing: border-box; }
+.premium-back-btn { position: absolute; top: 15px; left: 15px; display: flex; align-items: center; gap: 5px; color: #fff; text-decoration: none; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-weight: 500; font-size: 0.8rem; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 6px 12px; border-radius: 20px; z-index: 10000; box-shadow: 0 2px 10px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); transition: transform 0.2s, background 0.2s; }
+.premium-back-btn:hover { background: rgba(0, 0, 0, 0.7); transform: translateY(-1px); }
+</style>
+<a href="../index.html" class="premium-back-btn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
+    ফিরে যান
+</a>
+    <div class="container">
+        <div class="header-container">
+            <h1>স্নেক গেম</h1>
+            <div class="score-container">
+                <div class="score-box">স্কোর<br><span id="score">0</span></div>
+                <div class="score-box">সেরা<br><span id="high-score">0</span></div>
+            </div>
+        </div>
+        <canvas id="gameCanvas" width="300" height="300"></canvas>
+        <div class="controls">
+            <button id="up-btn"><i class="fa-solid fa-arrow-up"></i></button>
+            <div class="horizontal">
+                <button id="left-btn"><i class="fa-solid fa-arrow-left"></i></button>
+                <button id="down-btn"><i class="fa-solid fa-arrow-down"></i></button>
+                <button id="right-btn"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

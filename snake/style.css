@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a2e;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.back-btn {
+    align-self: flex-start;
+    color: #e94560;
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.header-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 300px;
+    margin-bottom: 15px;
+    margin-top: -15px;
+}
+
+h1 {
+    color: #2ed573;
+    text-shadow: 0 0 10px rgba(46, 213, 115, 0.5);
+    margin: 0 0 5px 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.score-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 0;
+}
+
+.score-box {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 8px 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #a4b0be;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.score-box span {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+    margin-top: 2px;
+}
+
+canvas {
+    background-color: #16213e;
+    border: 5px solid #0f3460;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    max-width: 95vw;
+    height: auto;
+}
+
+.controls {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.horizontal {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+button {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 1.5rem;
+    padding: 15px 25px;
+    border-radius: 10px;
+    touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+    .controls {
+        display: flex; /* Show touch controls on mobile */
+    }
+}

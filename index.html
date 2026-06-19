@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>গেম হাব</title>
+    <style>
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #1e1e24;
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2b2b36;
+    padding: 10px 15px;
+    border-bottom: 1px solid #3d3d4d;
+}
+
+
+.nav-logo {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #4cd137;
+    white-space: nowrap;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid #4cd137;
+    color: #4cd137;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.sub-btn {
+    background-color: #4cd137;
+    color: #1e1e24;
+}
+
+/* Hero Banner */
+.hero-banner {
+    margin: 20px 15px 5px 15px;
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    border-radius: 12px;
+    padding: 20px;
+    color: white;
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+    position: relative;
+    overflow: hidden;
+    max-width: 1170px;
+}
+
+@media (min-width: 1200px) {
+    .hero-banner {
+        margin: 20px auto 5px auto;
+    }
+}
+
+.hero-tag {
+    background-color: #fdcb6e;
+    color: #2d3436;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.hero-content h2 {
+    margin: 0 0 5px 0;
+    font-size: 1.5rem;
+}
+
+.hero-content p {
+    margin: 0 0 15px 0;
+    font-size: 0.85rem;
+    color: #f1f2f6;
+}
+
+.hero-btn {
+    background-color: #2d3436;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background-color 0.2s;
+}
+
+.hero-btn:hover {
+    background-color: #1e272e;
+}
+
+.games-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 15px 50px 15px;
+}
+
+.hanging-game-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.hanging-game-wrapper:hover {
+    transform: translateY(-5px);
+}
+
+.hanging-game-wrapper:hover .game-card {
+    box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+}
+
+.game-card {
+    width: 100%;
+    background-color: #2f3640;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.board-chains {
+    display: flex;
+    justify-content: space-between;
+    width: 60%;
+    margin-top: -6px;
+    margin-bottom: -6px;
+    z-index: 1;
+}
+
+.hanging-board {
+    padding: 10px 35px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    width: 85%;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+    margin-top: -5px;
+}
+
+/* Side Pins */
+.hanging-board::before, .hanging-board::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background-color: #94a3b8;
+    border-radius: 50%;
+    box-shadow: inset 1px 1px 3px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.4);
+}
+
+.hanging-board::before {
+    left: 12px;
+}
+
+.hanging-board::after {
+    right: 12px;
+}
+
+/* 8 Ball Pool */
+.pool-wrapper .hanging-board {
+    background-color: #a5d8ff;
+    color: #1e1e24;
+    border: 3px solid #1e1e24;
+}
+
+/* Snake Game */
+.snake-wrapper .hanging-board {
+    background-color: #a7f3d0;
+    color: #064e3b;
+    border: 3px solid #059669;
+}
+
+/* Ping Pong Game */
+.pingpong-wrapper .hanging-board {
+    background-color: #bfdbfe;
+    color: #1e3a8a;
+    border: 3px solid #2563eb;
+}
+
+/* Flappy Bird Game */
+.flappy-wrapper .hanging-board {
+    background-color: #fef08a;
+    color: #713f12;
+    border: 3px solid #ca8a04;
+}
+
+/* 2048 Game */
+.puzzle-wrapper .hanging-board {
+    background-color: #fecaca;
+    color: #7f1d1d;
+    border: 3px solid #dc2626;
+}
+
+.card-icon {
+    width: 90px;
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    flex-shrink: 0;
+}
+
+.card-info {
+    padding: 10px 15px;
+    text-align: left;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-info h2 {
+    margin: 0 0 8px 0;
+    font-size: 1.1rem;
+}
+
+.play-btn {
+    background-color: #4cd137;
+    color: #1e1e24;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Poppins', sans-serif;
+    align-self: flex-start;
+}
+
+.play-btn:hover {
+    background-color: #45a049;
+}
+
+/* Profile Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 30px;
+    width: 90%;
+    max-width: 320px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    font-family: 'Poppins', sans-serif;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.modal-title {
+    margin: 0 0 20px 0;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+.profile-icon-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.profile-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1abc9c, #3498db);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+    color: #fff;
+}
+
+.phone-label {
+    color: #94a3b8;
+    margin: 0 0 5px 0;
+    font-size: 0.9rem;
+}
+
+.phone-number {
+    color: #818cf8;
+    margin: 0 0 20px 0;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.modal-divider {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 20px;
+}
+
+.unsubscribe-btn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #ef4444;
+    color: #ef4444;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.unsubscribe-btn:hover {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.hanging-game-wrapper:hover .play-btn {
+    background-color: #44bd32;
+}
+
+</style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <nav class="top-nav">
+        <div class="nav-logo">গেম হাব</div>
+        <div class="nav-actions">
+            <button class="nav-btn sub-btn">সাবস্ক্রাইব</button>
+            <button class="nav-btn faq-btn" onclick="showFAQ()">FAQ</button>
+        </div>
+    </nav>
+
+    <!-- Hero/Banner Section -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h2>এক প্ল্যাটফর্মে ৫টি গেম!</h2>
+            <p>কাজের ফাঁকে একটু বিরতি নিন, দারুণ সব মজাদার গেম খেলে মাইন্ড ফ্রেশ করুন!</p>
+            <button class="hero-btn" onclick="window.scrollTo({top: 300, behavior: 'smooth'})">গেমগুলো দেখুন</button>
+        </div>
+    </section>
+
+    <main class="games-container">
+        
+        <div class="hanging-game-wrapper pool-wrapper" onclick="checkAuth('pool/index.html')">
+            <div class="game-card">
+                <div class="card-icon" style="background-color: #8e44ad;">🎱</div>
+                <div class="card-info">
+                    <h2>৮ বল পুল</h2>
+                    <button class="play-btn">খেলুন</button>
+                </div>
+            </div>
+            <div class="hanging-board">স্টিক টেনে বল পকেটে ফেলুন</div>
+        </div>
+
+        <div class="hanging-game-wrapper snake-wrapper" onclick="checkAuth('snake/index.html')">
+            <div class="game-card">
+                <div class="card-icon" style="background-color: #27ae60;">🐍</div>
+                <div class="card-info">
+                    <h2>স্নেক গেম</h2>
+                    <button class="play-btn">খেলুন</button>
+                </div>
+            </div>
+            <div class="hanging-board">সাপটিকে আপেল খাওয়ান এবং বড় করুন</div>
+        </div>
+
+        <div class="hanging-game-wrapper pingpong-wrapper" onclick="checkAuth('pingpong/index.html')">
+            <div class="game-card">
+                <div class="card-icon" style="background-color: #2980b9;">🏓</div>
+                <div class="card-info">
+                    <h2>পিং পং</h2>
+                    <button class="play-btn">খেলুন</button>
+                </div>
+            </div>
+            <div class="hanging-board">প্যাডেল দিয়ে বলটিকে আঘাত করুন</div>
+        </div>
+
+        <div class="hanging-game-wrapper flappy-wrapper" onclick="checkAuth('flappy/index.html')">
+            <div class="game-card">
+                <div class="card-icon" style="background-color: #f39c12;">🐦</div>
+                <div class="card-info">
+                    <h2>ফ্ল্যাপি বার্ড</h2>
+                    <button class="play-btn">খেলুন</button>
+                </div>
+            </div>
+            <div class="hanging-board">ট্যাপ করে পাখিকে পাইপের মাঝ দিয়ে পার করুন</div>
+        </div>
+
+        <div class="hanging-game-wrapper puzzle-wrapper" onclick="checkAuth('2048/index.html')">
+            <div class="game-card">
+                <div class="card-icon" style="background-color: #e74c3c;">🔢</div>
+                <div class="card-info">
+                    <h2>২০৪৮ পাজল</h2>
+                    <button class="play-btn">খেলুন</button>
+                </div>
+            </div>
+            <div class="hanging-board">একই নম্বরের ব্লক মিলিয়ে ২০৪৮ তৈরি করুন</div>
+        </div>
+
+    </main>
+
+    <!-- Profile Modal -->
+    <div id="profile-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeProfile()">&times;</span>
+            <h2 class="modal-title">আপনার প্রোফাইল</h2>
+            
+            <div class="profile-icon-container">
+                <div class="profile-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+            
+            <p class="phone-label">লগইন করা নম্বর:</p>
+            <h3 id="user-phone-number" class="phone-number"></h3>
+            
+            <hr class="modal-divider">
+            
+            <button class="unsubscribe-btn" onclick="unsubscribeUser()">আনসাবস্ক্রাইব করুন</button>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="confirm-modal" class="modal-overlay" style="display: none; z-index: 10000;">
+        <div class="modal-content" style="max-width: 300px; padding: 25px;">
+            <h3 style="color: #fff; margin-top: 0; font-size: 1.3rem;">নিশ্চিতকরণ</h3>
+            <p style="color: #94a3b8; font-size: 0.95rem; margin-bottom: 25px;">আপনি কি সত্যিই আনসাবস্ক্রাইব করতে চান?</p>
+            <div style="display: flex; gap: 15px;">
+                <button onclick="hideConfirmModal()" style="flex: 1; padding: 10px; border: none; background: #334155; color: #fff; border-radius: 8px; cursor: pointer; font-family: 'Poppins', sans-serif;">না</button>
+                <button onclick="executeUnsubscribe()" style="flex: 1; padding: 10px; border: none; background: #ef4444; color: #fff; border-radius: 8px; cursor: pointer; font-family: 'Poppins', sans-serif;">হ্যাঁ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Modal -->
+    <div id="faq-modal" class="modal-overlay" style="display: none; z-index: 10000; align-items: flex-start; padding-top: 50px; overflow-y: auto;">
+        <div class="modal-content" style="max-width: 450px; padding: 30px; text-align: left; margin-bottom: 50px; background: linear-gradient(145deg, #1e293b, #0f172a); border: 1px solid rgba(56, 189, 248, 0.2); box-shadow: 0 15px 35px rgba(0,0,0,0.6);">
+            <span class="close-modal" onclick="hideFAQ()" style="top: 20px; right: 20px; background: rgba(255,255,255,0.1); width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 20px;">&times;</span>
+            <h2 class="modal-title" style="text-align: center; margin-bottom: 25px; color: #fff; font-size: 1.6rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px;">
+                <i class="fa-solid fa-circle-question" style="color: #38bdf8; margin-right: 8px;"></i>হেল্প এবং FAQ
+            </h2>
+            
+            <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: 12px; margin-bottom: 20px;">
+                <h4 style="color: #38bdf8; margin-top: 0; margin-bottom: 12px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-right-to-bracket"></i> কীভাবে সাবস্ক্রাইব করবেন?
+                </h4>
+                <ul style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin: 0; padding-left: 20px;">
+                    <li style="margin-bottom: 5px;">অ্যাপের যেকোনো ফিচারে ক্লিক করলে লগইন স্ক্রিন আসবে।</li>
+                    <li style="margin-bottom: 5px;">সেখানে আপনার রবি বা এয়ারটেল নম্বর দিন।</li>
+                    <li>মোবাইলে আসা OTP কোডটি দিয়ে ভেরিফাই করলেই আপনার সাবস্ক্রিপশন চালু হয়ে যাবে।</li>
+                </ul>
+                <div style="background: rgba(251, 191, 36, 0.1); border-left: 4px solid #fbbf24; padding: 12px 15px; border-radius: 0 6px 6px 0; margin-top: 18px;">
+                    <p style="color: #fbbf24; font-size: 0.95rem; font-weight: bold; margin: 0;">সাবস্ক্রিপশন চার্জ: ২.৭৮ টাকা/দিন (Vat+SC+SD সহ)</p>
+                </div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: 12px; margin-bottom: 20px;">
+                <h4 style="color: #f43f5e; margin-top: 0; margin-bottom: 12px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-user-xmark"></i> কীভাবে আনসাবস্ক্রাইব করবেন?
+                </h4>
+                <ul style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin: 0; padding-left: 20px;">
+                    <li style="margin-bottom: 5px;">উপরে ডানদিকের "প্রোফাইল" (User) আইকনে ক্লিক করুন।</li>
+                    <li style="margin-bottom: 5px;">"আনসাবস্ক্রাইব করুন" বাটনে ক্লিক করে নিশ্চিত করুন।</li>
+                    <li>সাথে সাথে আপনার সাবস্ক্রিপশন বাতিল হয়ে যাবে এবং কোনো চার্জ কাটা হবে না।</li>
+                </ul>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.03); padding: 18px; border-radius: 12px;">
+                <h4 style="color: #10b981; margin-top: 0; margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-comments"></i> সচরাচর জিজ্ঞাসা (FAQ)
+                </h4>
+                <div style="margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 12px;">
+                    <p style="color: #fff; font-size: 0.95rem; margin: 0 0 5px 0;"><strong>প্রশ্ন:</strong> অ্যাপটি কাদের জন্য?</p>
+                    <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.5; margin: 0;"><strong>উত্তর:</strong> এই একাডেমি অ্যাপটি মূলত ছাত্র-ছাত্রীদের পড়াশোনার সময়কে গুছিয়ে রাখার জন্য তৈরি করা হয়েছে।</p>
+                </div>
+                <div>
+                    <p style="color: #fff; font-size: 0.95rem; margin: 0 0 5px 0;"><strong>প্রশ্ন:</strong> আমার নম্বর কি নিরাপদ?</p>
+                    <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.5; margin: 0;"><strong>উত্তর:</strong> হ্যাঁ, আমরা BDApps এর অফিসিয়াল সিকিউর API ব্যবহার করি।</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showFAQ() {
+            document.getElementById('faq-modal').style.display = 'flex';
+        }
+
+        function hideFAQ() {
+            document.getElementById('faq-modal').style.display = 'none';
+        }
+
+        function checkAuth(targetUrl) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn === 'true') {
+                if(targetUrl) window.location.href = targetUrl;
+            } else {
+                window.location.href = 'auth/login.html';
+            }
+        }
+
+        function showProfile() {
+            document.getElementById('profile-modal').style.display = 'flex';
+            const phone = localStorage.getItem('phone') || 'Unknown';
+            document.getElementById('user-phone-number').innerText = phone;
+        }
+
+        function closeProfile() {
+            document.getElementById('profile-modal').style.display = 'none';
+        }
+
+        function unsubscribeUser() {
+            document.getElementById('confirm-modal').style.display = 'flex';
+        }
+
+        function hideConfirmModal() {
+            document.getElementById('confirm-modal').style.display = 'none';
+        }
+
+        async function executeUnsubscribe() {
+            const phone = localStorage.getItem('phone');
+            
+            try {
+                await fetch("auth/unsubscribe.php", {
+                    method: "POST",
+                    body: new URLSearchParams({ user_mobile: phone })
+                });
+            } catch(e) {}
+            
+            localStorage.clear();
+            window.location.reload();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const subBtn = document.querySelector('.sub-btn');
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            
+            if (isLoggedIn === 'true') {
+                subBtn.innerText = 'প্রোফাইল';
+                subBtn.onclick = showProfile;
+            } else {
+                subBtn.innerText = 'সাবস্ক্রাইব';
+                subBtn.onclick = () => window.location.href = 'auth/login.html';
+            }
+        });
+    </script>
+</body>
+</html>
